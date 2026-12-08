@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David bot — AI dispatch assistant</title>
+<meta name="description" content="David bot is a private Telegram assistant for a US trucking dispatch team: load search, load cards, reminders, broker checks and a Google Drive document archive.">
+<style>
+:root { --bg: #f5f7fa; --card: #ffffff; --text: #1d2430; --muted: #5b6473; --accent: #294f85; --line: #e1e6ed; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #10141a; --card: #18202a; --text: #e6e9ee; --muted: #a3adba; --accent: #8fb4ea; --line: #2a3441; --on-accent: #10141a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 8px; }
+.logo { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px;
+  border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 26px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 16px 0 6px; }
+.tagline { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin: 16px 0; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+p { margin: 8px 0; }
+ul { padding-left: 22px; margin: 8px 0; }
+li { margin: 6px 0; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em;
+  background: var(--line); padding: 1px 6px; border-radius: 6px; }
+footer { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--muted); font-size: 14px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<div class="logo" aria-hidden="true">D</div>
+<h1>David bot</h1>
+<p class="tagline">AI dispatch assistant for a US trucking dispatch team</p>
+
+<section>
+<h2>About</h2>
+<p>David bot is a private Telegram assistant that helps our dispatchers, drivers and office staff with day-to-day
+truck dispatch. It works only in the team's approved Telegram groups and is not offered to the public.</p>
+</section>
+
+<section>
+<h2>What it does</h2>
+<ul>
+<li>Finds loads in the load-board channels the team follows and matches them to the team's trucks by lane, miles,
+deadhead and pickup time.</li>
+<li>Turns rate confirmations into load cards with dispatch info, stop status buttons and pickup and delivery
+reminders.</li>
+<li>Checks brokers in US DOT open data: operating authority, MC and DOT numbers, out-of-service orders.</li>
+<li>Answers the team's questions, drafts messages and sends the owners a daily report.</li>
+<li>Keeps the team's documents (rate confirmations, BOLs, PODs, receipts, photos) in Google Drive and a load table
+in Google Sheets.</li>
+</ul>
+</section>
+
+<section id="google">
+<h2>Google Drive and Google Sheets</h2>
+<p>The document archive uses the team owner's own Google account. David bot asks only for the
+<code>drive.file</code> permission, so it can see and change only the folders, files and spreadsheet it created
+itself. It cannot open any other file in that Google Drive.</p>
+<ul>
+<li>It creates the folder <b>David · Hujjatlar</b> ("Documents") with a subfolder for each group and each load,
+and uploads the documents and photos posted in the team's groups.</li>
+<li>It creates and updates the spreadsheet <b>David · Yuklar jadvali</b> ("Load table"): loads, documents and
+weekly totals.</li>
+<li>The owner can remove this access at any time in the Google Account, under
+<a href="https://myaccount.google.com/connections">Third-party connections</a>.</li>
+</ul>
+<p>How we handle this data is described in our
+<a href="https://muzafpro.github.io/david-bot/privacy.html">Privacy Policy</a>.</p>
+</section>
+
+<section>
+<h2>Contact</h2>
+<p>Questions about David bot: <a href="mailto:crepusculepuer@gmail.com">crepusculepuer@gmail.com</a></p>
+</section>
+</main>
+<footer>
+<a href="https://muzafpro.github.io/david-bot/privacy.html">Privacy Policy</a> · © 2026 David bot
+</footer>
+</body>
+</html>
